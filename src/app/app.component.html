@@ -1,0 +1,59 @@
+<main class="page">
+  <header class="page__header">
+    <div>
+      <p class="page__eyebrow">Integraciones</p>
+      <h1>Historial de eventos BOT WhatsApp</h1>
+      <p class="page__subtitle">
+        Listado con detalle de integración, estado HTTP e información de entrada/salida.
+      </p>
+    </div>
+    <div class="page__badge">
+      <span>{{ records.length }}</span>
+      <small>registros</small>
+    </div>
+  </header>
+
+  <section class="cards">
+    <article class="card" *ngFor="let record of records">
+      <div class="card__header">
+        <div>
+          <h2>{{ record.Accion }}</h2>
+          <p>{{ record.TipoIntegracion }}</p>
+        </div>
+        <span class="status" [class.status--error]="record.Estado >= 400">
+          {{ record.Estado }}
+        </span>
+      </div>
+
+      <dl class="meta">
+        <div>
+          <dt>Fecha</dt>
+          <dd>{{ record.Fecha | date: 'medium' }}</dd>
+        </div>
+        <div>
+          <dt>Número precarga</dt>
+          <dd>{{ record.NumeroPrecarga ?? 'Sin dato' }}</dd>
+        </div>
+        <div>
+          <dt>ID integración</dt>
+          <dd>{{ record.IdIntegracion ?? 'Sin dato' }}</dd>
+        </div>
+        <div>
+          <dt>ID evento</dt>
+          <dd>{{ record.Id }}</dd>
+        </div>
+      </dl>
+
+      <div class="payloads">
+        <details open>
+          <summary>Input</summary>
+          <pre class="json-block">{{ record.formattedInput }}</pre>
+        </details>
+        <details>
+          <summary>Output</summary>
+          <pre class="json-block">{{ record.formattedOutput }}</pre>
+        </details>
+      </div>
+    </article>
+  </section>
+</main>
