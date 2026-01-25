@@ -1,0 +1,69 @@
+<div class="page">
+  <header class="page__header">
+    <div>
+      <p class="eyebrow">Integraciones</p>
+      <h1>Historial de solicitudes</h1>
+      <p class="subtle">
+        Los campos <strong>Input</strong> y <strong>Output</strong> se muestran con formato JSON y se
+        pueden desplegar para una lectura cómoda.
+      </p>
+    </div>
+    <div class="summary">
+      <div class="summary__item">
+        <span>Total</span>
+        <strong>{{ entries.length }}</strong>
+      </div>
+      <div class="summary__item">
+        <span>OK</span>
+        <strong>{{ entries.filter((entry) => entry.Estado === 200).length }}</strong>
+      </div>
+      <div class="summary__item">
+        <span>Error</span>
+        <strong>{{ entries.filter((entry) => entry.Estado !== 200).length }}</strong>
+      </div>
+    </div>
+  </header>
+
+  <section class="list">
+    <article class="card" *ngFor="let entry of entries">
+      <div class="card__header">
+        <div>
+          <h2>{{ entry.Accion }}</h2>
+          <p class="meta">
+            {{ entry.TipoIntegracion }} ·
+            {{ entry.Fecha | date: 'dd/MM/yyyy HH:mm' }} ·
+            Id #{{ entry.Id }}
+          </p>
+        </div>
+        <span
+          class="status"
+          [class.status--ok]="entry.Estado === 200"
+          [class.status--error]="entry.Estado !== 200"
+        >
+          {{ entry.Estado }}
+        </span>
+      </div>
+
+      <div class="card__grid">
+        <div>
+          <p class="label">Número precarga</p>
+          <p>{{ entry.NumeroPrecarga ?? '—' }}</p>
+        </div>
+        <div>
+          <p class="label">Id integración</p>
+          <p>{{ entry.IdIntegracion ?? '—' }}</p>
+        </div>
+      </div>
+
+      <details class="json-block" open>
+        <summary>Input</summary>
+        <pre>{{ formatJson(entry.Input) }}</pre>
+      </details>
+
+      <details class="json-block" open>
+        <summary>Output</summary>
+        <pre>{{ formatJson(entry.Output) }}</pre>
+      </details>
+    </article>
+  </section>
+</div>
